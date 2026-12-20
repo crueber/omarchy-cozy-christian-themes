@@ -24,14 +24,14 @@ Install directly with Omarchy:
 
 ```sh
 omarchy theme install https://github.com/crueber/omarchy-cozy-christian-themes
-omarchy theme set "Cozy Christian"
+omarchy theme set "Cozy Christian Themes"
 ```
 
 Or install from a local clone:
 
 ```sh
-ln -sT "$PWD" ~/.config/omarchy/themes/cozy-christian
-omarchy theme set "Cozy Christian"
+ln -sT "$PWD" ~/.config/omarchy/themes/cozy-christian-themes
+omarchy theme set "Cozy Christian Themes"
 ```
 
 To choose a scene, press `Super + Ctrl + Space`. To switch to the next scene, run:
