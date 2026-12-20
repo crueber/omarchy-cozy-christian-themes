@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cozy Christian for Omarchy — Live Animations Showcase</title>
+  <meta name="description" content="Watch all 3 native 4K Cozy Christian Omarchy theme animations live side by side: 3 mathematically seamless ambient loops.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cozy Christian for Omarchy — Live Animations">
+  <meta property="og:description" content="Warm monastic sunbeams, Bethlehem starlight, and sunlit Psalms pastures — three seamless 4K animated biblical scenes crafted for comfortable all-day coding.">
+  <meta property="og:url" content="https://crueber.github.io/omarchy-cozy-christian-themes/">
+  <meta property="og:image" content="https://crueber.github.io/omarchy-cozy-christian-themes/screenshots/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cozy Christian for Omarchy — Live Animations">
+  <meta name="twitter:description" content="Watch all 3 native 4K Cozy Christian animations live side by side.">
+  <meta name="twitter:image" content="https://crueber.github.io/omarchy-cozy-christian-themes/screenshots/social-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #181512;
+      --bg-dark: #120f0d;
+      --bg-darker: #0c0a08;
+      --bg-light: #28231e;
+      --border: #28231e;
+      --fg: #f0e6d2;
+      --fg-muted: #a49986;
+      --fg-light: #d5cab4;
+      --fg-bright: #fff9ec;
+      --accent: #efc263;
+      --teal: #78bab2;
+      --sel: #2a384c;
+      --green: #8fbd76;
+      --orange: #e69c5b;
+      --red: #df7967;
+      --blue: #84add9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg-dark); color-scheme: dark; }
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 50% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%),
+        radial-gradient(ellipse 70% 45% at 85% 100%, color-mix(in srgb, var(--teal) 7%, transparent), transparent 60%);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--sel); color: var(--fg-bright); }
+    .top-hairline {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+    }
+    .wrap {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 20px clamp(14px, 2.5vw, 34px) 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      line-height: 1.05;
+      color: var(--fg-bright);
+    }
+    .brand h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+      margin-left: 6px;
+    }
+    .brand p {
+      color: var(--fg-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-group {
+      display: inline-flex;
+      background: var(--bg-darker);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    button, .btn-link {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.78rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+    .btn-group button {
+      border-color: transparent;
+      background: transparent;
+      padding: 5px 11px;
+      border-radius: 6px;
+      color: var(--fg-muted);
+    }
+    .btn-group button.active {
+      background: var(--bg-light);
+      color: var(--fg-bright);
+      border-color: var(--border);
+    }
+    button:hover, .btn-link:hover { border-color: var(--accent); color: var(--fg-bright); }
+    .btn-primary {
+      background: color-mix(in srgb, var(--accent) 20%, var(--bg));
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      color: var(--fg-bright);
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .gallery.layout-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .gallery.layout-1 {
+      grid-template-columns: minmax(0, 1120px);
+      justify-content: center;
+      gap: 24px;
+    }
+    @media (max-width: 1120px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .gallery, .gallery.layout-2 { grid-template-columns: 1fr; }
+    }
+    .card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-darker);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-darker);
+      overflow: hidden;
+    }
+    .stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badges {
+      position: absolute;
+      inset: 10px 10px auto 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.03em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(12, 13, 16, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--fg);
+    }
+    .pill.intro { border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
+    .pill.loop { border-color: color-mix(in srgb, var(--teal) 60%, transparent); color: var(--teal); }
+    .expand-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(12, 13, 16, 0.85);
+      border: 1px solid var(--accent);
+      color: var(--fg-bright);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 160ms ease, transform 160ms ease;
+      pointer-events: none;
+    }
+    .card:hover .expand-hint { opacity: 1; transform: translateY(0); }
+    .meta {
+      padding: 12px 14px 14px;
+      background: linear-gradient(180deg, var(--bg), var(--bg-dark));
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      flex: 1;
+    }
+    .meta-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .meta h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--fg-bright);
+      line-height: 1.15;
+    }
+    .meta .realm {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .meta .verse {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--fg);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .meta p {
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      margin-top: 5px;
+      line-height: 1.4;
+    }
+    .lower {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) { .lower { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .panel h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--fg-bright);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel h3 span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+      font-weight: 400;
+    }
+    .preview-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+    .preview-img:hover { border-color: var(--accent); }
+    .install-box {
+      background: var(--bg-darker);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .install-box code { overflow-x: auto; white-space: pre; line-height: 1.6; }
+    .install-box .cmd-accent { color: var(--accent); }
+    .install-box .cmd-str { color: var(--green); }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .swatch {
+      background: var(--bg-darker);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .swatch:hover { border-color: var(--accent); }
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .swatch-info { min-width: 0; display: flex; flex-direction: column; }
+    .swatch-name { font-size: 0.69rem; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .swatch-hex { font-size: 0.65rem; color: var(--fg-muted); }
+    @media (max-width: 560px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--fg-muted);
+      font-size: 0.78rem;
+    }
+    footer a { color: var(--teal); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 9, 12, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner { width: min(1440px, 96vw); display: flex; flex-direction: column; gap: 12px; }
+    .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .lb-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .lb-title h2 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; color: var(--fg-bright); }
+    .lb-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 78vh;
+      background: var(--bg-darker);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--accent);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+    .lb-media video, .lb-media img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--bg-darker); }
+    .lb-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--fg-light); font-size: 0.9rem; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--bg-light);
+      color: var(--fg-bright);
+      border: 1px solid var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="top-hairline"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Cozy Christian <em>for Omarchy</em></h1>
+        <p>All 3 native 4K biblical animations in this theme playing live side by side — click any scene to inspect full 4K.</p>
+      </div>
+      <div class="controls">
+        <button id="replayAll" class="btn-primary" type="button">↻ Replay All in Sync</button>
+        <button id="togglePlay" type="button">⏸ Pause All</button>
+        <div class="btn-group" role="group" aria-label="Grid layout">
+          <button type="button" class="active" data-layout="default">3×1 All</button>
+          <button type="button" data-layout="2">2-Col</button>
+          <button type="button" data-layout="1">1-Col</button>
+        </div>
+        <div class="btn-group" role="group" aria-label="Grid stream quality">
+          <button type="button" class="active" data-quality="web">Fast Grid</button>
+          <button type="button" data-quality="4k">4K Grid</button>
+        </div>
+        <a class="btn-link" href="https://github.com/crueber/omarchy-cozy-christian-themes" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main id="gallery" class="gallery" aria-label="All 3 Cozy Christian animations"></main>
+
+    <section class="lower" aria-label="Desktop preview, install and palette">
+      <div class="panel">
+        <h3>Desktop Preview <span>1920×1080 · colors.toml + Hyprland</span></h3>
+        <img id="desktopPreview" class="preview-img" src="preview.png" alt="Cozy Christian Omarchy desktop preview">
+      </div>
+      <div class="panel">
+        <h3>Install &amp; Theme Palette <span>14.7:1 AAA · click swatch to copy</span></h3>
+        <div class="install-box">
+          <code><span class="cmd-accent">omarchy</span> theme install https://github.com/crueber/omarchy-cozy-christian-themes
+<span class="cmd-accent">omarchy</span> theme set <span class="cmd-str">"Cozy Christian"</span></code>
+          <button id="copyInstall" type="button">Copy</button>
+        </div>
+        <div id="swatches" class="swatches"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Biblical Christianity theme for Omarchy · Artwork created with generative AI tools · Config &amp; docs under MIT License.</span>
+      <span>
+        <a href="https://github.com/crueber/omarchy-cozy-christian-themes">Repository</a> ·
+        <a href="colors.toml">colors.toml</a> ·
+        <a href="https://themes.omarchy.org">themes.omarchy.org</a>
+      </span>
+    </footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="4K scene preview">
+    <div class="lb-inner">
+      <div class="lb-top">
+        <div class="lb-title">
+          <h2 id="lbTitle"></h2>
+          <span id="lbBadge" class="pill"></span>
+          <span id="lbRes" class="pill">3840×2160 Native 4K</span>
+        </div>
+        <div class="controls">
+          <button id="lbPrev" type="button">← Prev</button>
+          <button id="lbReplay" type="button">↻ Replay</button>
+          <button id="lbNext" type="button">Next →</button>
+          <a id="lbStillLink" class="btn-link" href="#" target="_blank" rel="noopener">4K Still ↗</a>
+          <button id="lbClose" class="btn-primary" type="button">✕ Close</button>
+        </div>
+      </div>
+      <div id="lbMedia" class="lb-media"></div>
+      <div class="lb-bottom">
+        <span id="lbDesc"></span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--fg-muted)">← / → switch · Space pause · Esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SCENES = [
+  {
+    "num": "01",
+    "stem": "1-cloister-sunbeam",
+    "title": "Cloister Sunbeam",
+    "realm": "Psalm 119:105",
+    "kind": "loop",
+    "badge": "Seamless Loop \u00b7 6s",
+    "verse": "\u201cYour word is a lamp to my feet and a light to my path.\u201d",
+    "web": "screenshots/web/1-cloister-sunbeam.mp4",
+    "hd4k": "backgrounds/loops/1-cloister-sunbeam.mp4",
+    "still": "backgrounds/1-cloister-sunbeam.webp",
+    "desc": "4K seamless loop: late-afternoon golden sunbeams breathe softly through leaded lancet windows while crisp dust motes drift slowly over leather-bound Scriptures and an oak lectern."
+  },
+  {
+    "num": "02",
+    "stem": "2-caravan-from-the-east",
+    "title": "Caravan from the East",
+    "realm": "Matthew 2:2",
+    "kind": "loop",
+    "badge": "Seamless Loop \u00b7 6s",
+    "verse": "\u201cWe saw his star when it rose and have come to worship him.\u201d",
+    "web": "screenshots/web/2-caravan-from-the-east.mp4",
+    "hd4k": "backgrounds/loops/2-caravan-from-the-east.mp4",
+    "still": "backgrounds/2-caravan-from-the-east.webp",
+    "desc": "4K seamless loop: the guiding Star of Bethlehem breathes with delicate diffraction rays above twinkling cobalt night stars while cool silver-blue mist drifts softly across the desert valley."
+  },
+  {
+    "num": "03",
+    "stem": "3-beside-still-waters",
+    "title": "Beside Still Waters",
+    "realm": "Psalm 23:2",
+    "kind": "loop",
+    "badge": "Seamless Loop \u00b7 6.3s",
+    "verse": "\u201cHe makes me lie down in green pastures. He leads me beside still waters.\u201d",
+    "web": "screenshots/web/3-beside-still-waters.mp4",
+    "hd4k": "backgrounds/loops/3-beside-still-waters.mp4",
+    "still": "backgrounds/3-beside-still-waters.webp",
+    "desc": "Native 4K seamless loop: a sunlit Judean meadow brook flows peacefully over smooth mossy stones through wildflower pastures while distant hills and golden sky rest completely still."
+  }
+];
+    const PALETTE = [
+  {
+    "name": "Monastic Walnut",
+    "hex": "#181512"
+  },
+  {
+    "name": "Vellum Cream",
+    "hex": "#f0e6d2"
+  },
+  {
+    "name": "Starlight Gold",
+    "hex": "#efc263"
+  },
+  {
+    "name": "Bethlehem Cobalt",
+    "hex": "#2a384c"
+  },
+  {
+    "name": "Evening Sky",
+    "hex": "#84add9"
+  },
+  {
+    "name": "Judean Sage",
+    "hex": "#8fbd76"
+  },
+  {
+    "name": "Brook Teal",
+    "hex": "#78bab2"
+  },
+  {
+    "name": "Candle Amber",
+    "hex": "#e69c5b"
+  },
+  {
+    "name": "Rubric Red",
+    "hex": "#df7967"
+  },
+  {
+    "name": "Cloister Rose",
+    "hex": "#c696b4"
+  },
+  {
+    "name": "Sunbeam Gold",
+    "hex": "#efc96e"
+  },
+  {
+    "name": "Oak Lectern",
+    "hex": "#be9164"
+  }
+];
+    const INSTALL_CMD = 'omarchy theme install https://github.com/crueber/omarchy-cozy-christian-themes && omarchy theme set "Cozy Christian"';
+
+    const gallery = document.getElementById("gallery");
+    const gridVideos = [];
+    let allPlaying = true;
+    let gridQuality = "web";
+    let activeIdx = -1;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    SCENES.forEach((s, i) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Inspect ${s.title} in native 4K`);
+      card.innerHTML = `
+        <div class="stage">
+          <video autoplay muted loop playsinline preload="auto" poster="${s.still}" src="${s.web}"></video>
+          <div class="badges">
+            <span class="pill">${s.num}</span>
+            <span class="pill ${s.kind}">${s.badge}</span>
+          </div>
+          <span class="expand-hint">Expand 4K ⤢</span>
+        </div>
+        <div class="meta">
+          <div class="meta-head">
+            <h2>${s.title}</h2>
+            <span class="realm">${s.realm}</span>
+          </div>
+          <div class="verse">${s.verse}</div>
+          <p>${s.desc}</p>
+        </div>
+      `;
+      const vid = card.querySelector("video");
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.play().catch(() => {});
+      gridVideos.push(vid);
+
+      card.addEventListener("click", () => openSceneLightbox(i));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSceneLightbox(i); }
+      });
+      gallery.appendChild(card);
+    });
+
+    const swEl = document.getElementById("swatches");
+    PALETTE.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "swatch";
+      btn.innerHTML = `
+        <span class="dot" style="background:${c.hex}"></span>
+        <span class="swatch-info">
+          <span class="swatch-name">${c.name}</span>
+          <span class="swatch-hex">${c.hex}</span>
+        </span>
+      `;
+      btn.addEventListener("click", () => {
+        navigator.clipboard?.writeText(c.hex);
+        showToast(`Copied ${c.name} (${c.hex})`);
+      });
+      swEl.appendChild(btn);
+    });
+
+    document.getElementById("replayAll").addEventListener("click", () => {
+      gridVideos.forEach((v) => { v.currentTime = 0; v.play().catch(() => {}); });
+      allPlaying = true;
+      document.getElementById("togglePlay").textContent = "⏸ Pause All";
+      showToast(`Replaying all ${SCENES.length} animations in sync`);
+    });
+
+    document.getElementById("togglePlay").addEventListener("click", (e) => {
+      allPlaying = !allPlaying;
+      gridVideos.forEach((v) => (allPlaying ? v.play().catch(() => {}) : v.pause()));
+      e.currentTarget.textContent = allPlaying ? "⏸ Pause All" : "▶ Play All";
+    });
+
+    document.querySelectorAll("[data-layout]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-layout]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        gallery.classList.remove("layout-2", "layout-1");
+        if (btn.dataset.layout === "2") gallery.classList.add("layout-2");
+        if (btn.dataset.layout === "1") gallery.classList.add("layout-1");
+      });
+    });
+
+    document.querySelectorAll("[data-quality]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const q = btn.dataset.quality;
+        if (q === gridQuality) return;
+        gridQuality = q;
+        document.querySelectorAll("[data-quality]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        gridVideos.forEach((v, idx) => {
+          const t = v.currentTime;
+          v.src = q === "4k" ? SCENES[idx].hd4k : SCENES[idx].web;
+          v.addEventListener("loadedmetadata", () => {
+            v.currentTime = Math.min(t, Math.max(0, (v.duration || 6) - 0.1));
+            if (allPlaying) v.play().catch(() => {});
+          }, { once: true });
+        });
+        showToast(q === "4k" ? "Switched grid to native 4K streams" : "Switched grid to fast web streams");
+      });
+    });
+
+    document.getElementById("copyInstall").addEventListener("click", () => {
+      navigator.clipboard?.writeText(INSTALL_CMD);
+      showToast("Copied Omarchy install command");
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbMedia = document.getElementById("lbMedia");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbBadge = document.getElementById("lbBadge");
+    const lbRes = document.getElementById("lbRes");
+    const lbDesc = document.getElementById("lbDesc");
+    const lbStillLink = document.getElementById("lbStillLink");
+
+    function openSceneLightbox(idx) {
+      activeIdx = (idx + SCENES.length) % SCENES.length;
+      const s = SCENES[activeIdx];
+      lbTitle.textContent = `${s.num} · ${s.title}`;
+      lbBadge.textContent = s.badge;
+      lbBadge.className = `pill ${s.kind}`;
+      lbRes.textContent = "3840×2160 Native 4K";
+      lbDesc.textContent = `${s.realm} — ${s.verse}`;
+      lbStillLink.href = s.still;
+      document.getElementById("lbPrev").style.display = "";
+      document.getElementById("lbNext").style.display = "";
+      document.getElementById("lbReplay").style.display = "";
+      lbMedia.innerHTML = `<video id="lbVideo" autoplay muted loop playsinline controls poster="${s.still}" src="${s.hd4k}"></video>`;
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("desktopPreview").addEventListener("click", () => {
+      activeIdx = -1;
+      lbTitle.textContent = "Cozy Christian Desktop Preview";
+      lbBadge.textContent = "1920×1080";
+      lbBadge.className = "pill intro";
+      lbRes.textContent = "colors.toml · Hyprland";
+      lbDesc.textContent = "Scriptorium — Cloister Sunbeam with frosted Neovim, btop, Omarchy top bar, and 45° gradient active border.";
+      lbStillLink.href = "preview.png";
+      document.getElementById("lbPrev").style.display = "none";
+      document.getElementById("lbNext").style.display = "none";
+      document.getElementById("lbReplay").style.display = "none";
+      lbMedia.innerHTML = `<img src="preview.png" alt="Cozy Christian Omarchy desktop preview">`;
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      lbMedia.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+    document.getElementById("lbPrev").addEventListener("click", () => openSceneLightbox(activeIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openSceneLightbox(activeIdx + 1));
+    document.getElementById("lbReplay").addEventListener("click", () => {
+      const v = document.getElementById("lbVideo");
+      if (v) { v.currentTime = 0; v.play().catch(() => {}); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft" && activeIdx >= 0) openSceneLightbox(activeIdx - 1);
+      else if (e.key === "ArrowRight" && activeIdx >= 0) openSceneLightbox(activeIdx + 1);
+      else if (e.key === " ") {
+        const v = document.getElementById("lbVideo");
+        if (v) { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+      }
+    });
+  </script>
+</body>
+</html>
